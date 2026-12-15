@@ -1,11 +1,12 @@
 # HANDOFF — ON VOUS RAPPELLE
 
-*Dernière mise à jour : 14 décembre 2026. Statut : **jouable et testé**,
-suite headless verte (`TOUT EST OK`, **368 contrôles**). Cette session a livré
-les deux chantiers reportés (`AMELIORATIONS-THEMES.md`), l'architecture
-campagnes/forks (`documentation/FORKS.md`) et l'aide en jeu (commandes,
-combat, état du dash). Correctif playtest : les plateformes mobiles
-étaient traversées au-dessus des fosses (2-2) — voir « Bugs corrigés » n° 8.*
+*Dernière mise à jour : 15 décembre 2026. Statut : **publié (v1.0)**,
+suite headless verte (`TOUT EST OK`, **368 contrôles**). La session du 14 a
+livré les deux chantiers reportés (`AMELIORATIONS-THEMES.md`), l'architecture
+campagnes/forks (`documentation/FORKS.md`), l'aide en jeu et le correctif des
+plateformes mobiles (bug n° 8). La session du 15 a publié le jeu sur GitHub
+(dépôt dédié, README public, licence MIT, captures d'écran) et l'a mis en
+avant sur `houssenmoshine.github.io`.*
 
 ## Résumé en 30 secondes
 
@@ -29,7 +30,9 @@ python3 test_headless.py                     # suite complète, doit finir sur T
 
 Dépôt public : <https://github.com/HoussenMoshine/on-vous-rappelle> — v1.0
 publiée le 15 décembre 2026 (README public, licence MIT, captures
-régénérables avec `python3 captures.py`).
+régénérables avec `python3 captures.py`). Voir « Session 5 — publication »
+dans le plan des prochaines sessions pour ce qui reste à faire (itch.io,
+exe Windows).
 
 ## Contenu livré
 
@@ -99,6 +102,7 @@ Nouveautés de cette session :
 | `config.py` | Tuning physique et constantes | régler saut/dash/gravité |
 | `audio_synth.py` | Sons synthétisés + séquenceur (gamme par thème) | un son : `_mk(...)` |
 | `saves.py` | Sauvegarde JSON par campagne (branches inconnues conservées) | un champ : avec défaut |
+| `captures.py` | Captures du README (`captures/`), sans fenêtre : SDL `dummy` | rien (outil de documentation) |
 
 Calibrage segments (vérifié par la pratique) : trou ≤ 4 tuiles à plat
 (≤ 7 avec dash enchaîné au saut), montée ≤ 2 tuiles par marche, plateforme
@@ -106,7 +110,7 @@ Calibrage segments (vérifié par la pratique) : trou ≤ 4 tuiles à plat
 sol. Tout segment commence et finit sur un sol continu, sauf franchissement
 explicite.
 
-## Ce qui a changé cette session (14 déc.)
+## Ce qui a changé la session du 14 déc.
 
 1. **Ennemis signatures** (5 classes dans `entities.py`, segments dédiés,
    rendu avec télégraphes, sons, `react_hit` pour le bouclier).
@@ -139,6 +143,36 @@ explicite.
    souris) ; préférence `settings.fullscreen` sauvegardée et réappliquée au
    lancement. Couvert par `[4]` (movers) et `[7]` (bascule, letterbox,
    conversion souris).
+
+## Ce qui a changé cette session (15 déc. — publication)
+
+1. **Dépôt public dédié** : <https://github.com/HoussenMoshine/on-vous-rappelle>
+   (public, MIT, thème/topics pygame/python/platformer/linux/satire/french).
+   Ancien état : le dossier vivait non suivi dans le dépôt `jeux`. Ce dernier
+   l'ignore désormais (`on-vous-rappelle/` dans son `.gitignore`) et son README
+   pointe vers le dépôt dédié — plus de risque de commit d'un dépôt imbriqué.
+2. **README public réécrit** (l'ancien était une doc interne avec chemins
+   `Jeux/…`) : pitch, 7 captures, installation (`python3-pygame`), lancement
+   `./lancer.sh`, options CLI, commandes clavier/manette, Motivation/combat,
+   contenu par acte, **section « À quel public »** (pour qui / pas pour qui,
+   ~75 min), architecture et recettes d'extension, tests, limites, licence.
+   Créé aussi : `LICENSE` (MIT) et `.gitignore` (`sauvegarde.json`,
+   `sauvegarde.json.tmp`, `__pycache__`).
+3. **`captures.py`** (nouveau, à la racine) : génère les 10 captures du README
+   sans fenêtre ni carte son (pilotes SDL `dummy`, sauvegarde temporaire dans
+   `/tmp/opencode`). Titre, sélection, commandes, un point par acte, boss final
+   (joueur téléporté dans l'arène), fork supermarché. Sortie dans `captures/`
+   (960×540, ~350 Ko au total), donc versionnée avec le dépôt.
+4. **Portfolio `houssenmoshine.github.io`** : carte mise en avant en tête de la
+   grille « Tous mes projets » (classe `.carte-large` : capture à gauche, texte
+   à droite, empilée sous 44 rem ; `.carte-vignette` en 16/9), vignette
+   `images/on-vous-rappelle.png`, badge « Nouveau », lien vers le dépôt.
+5. **Exactitude et affichage** : le total réel est **118 CVs-or** (le 119 des
+   docs était faux) ; l'écran « Sélection des dossiers » affiche désormais
+   `n/total CV` au lieu du libellé ambigu « n or au total », avec le total de la
+   campagne calculé une seule fois (`Game._cv_total_campagne`, cache mémoire).
+6. **Vérification** : suite relancée après ces changements →
+   `TOUT EST OK`, **368 contrôles** inchangés.
 
 ## Bugs corrigés pendant la création (à ne pas régresser)
 
@@ -194,6 +228,11 @@ explicite.
   supermarché) — sous le budget de 12 ms, marge sous les 16,7 ms du 60 fps.
 - Test utilisateur réel : déplacement, fluidité et sons confirmés ; le retour
   sur Maj a permis de corriger le silence du dash verrouillé.
+- Publication (15 déc.) : captures régénérées par `captures.py` et relues une
+  par une (titre, sélection, commandes, 5 actes, boss final, fork) ; README
+  public rendu sur GitHub (vignettes en HTTP 200) ; page du portfolio
+  vérifiée en 1100 px et 480 px avant et après déploiement Pages, vignette et
+  CSS servis en production.
 
 ## Limites connues et dettes
 
@@ -204,8 +243,9 @@ explicite.
 - **Menus à la manette incomplets** : le stick et A/B/Y servent en jeu, Start
   met en pause, mais la navigation dans les menus (titre, sélection, réglages,
   aide) reste clavier/souris. À traiter en session 2 (voir plan).
-- **Packaging Windows non fait** : l'exe itch.io Windows n'existe pas encore.
-  Livraison documentée : zip Linux avec `lancer.sh`, sans `sauvegarde.json`
+- **Publication itch.io non faite** : le dépôt GitHub est public depuis le
+  15 déc., mais il n'y a ni zip de livraison, ni page itch.io, ni exe Windows.
+  Livraison prévue : zip Linux avec `lancer.sh`, sans `sauvegarde.json`
   ni `__pycache__` (les fichiers de fork font partie du jeu).
 - **Boss arena contournable au bord** : la grille `X` fait 120 px, sautable
   (131 px) ; la sortie reste verrouillée tant que le boss vit — simple zone
@@ -221,6 +261,9 @@ explicite.
 
 Ordre proposé : jouer et corriger avant de packager ; le contenu ensuite.
 Chaque session se termine par `python3 test_headless.py` → « TOUT EST OK ».
+La session 5 (dépôt GitHub, README public, captures, portfolio) est faite ;
+la session 3 se réduit donc au packaging et à la page itch.io, qui dépendent
+du playtest de la session 1.
 
 | Session | Objectif | Priorité | État |
 |---|---|---|---|
@@ -228,6 +271,7 @@ Chaque session se termine par `python3 test_headless.py` → « TOUT EST OK ».
 | 2 | Manette complète dans les menus | 2 | à faire |
 | 3 | Packaging Linux/Windows + itch.io | 3 | à faire |
 | 4 | Finir le fork ou créer un branchement | 4 | à faire |
+| 5 | Dépôt GitHub, README public, captures, portfolio | 3 | **fait le 15/12** |
 
 ### Session 1 — Playtest et équilibrage (priorité 1, bloquant pour publier)
 
@@ -271,9 +315,11 @@ Objectif : archive Linux propre, exe Windows vérifié, page FR.
 - [ ] Tester l'archive dans un dossier vierge (pas le dépôt).
 - [ ] Windows : PyInstaller (demander confirmation avant tout téléchargement
       lourd) ; tester sur une machine Windows ou VM.
-- [ ] Rédiger la page itch.io FR : pitch, captures, contrôles, mention
-      « zéro asset », configuration minimale.
-- [ ] Publier une version 1.0 et noter le numéro dans ce fichier.
+- [ ] Rédiger la page itch.io FR à partir du README public (pitch, public
+      visé, contrôles, « zéro asset », configuration minimale) et des images
+      de `captures/` — les deux existent déjà depuis le 15/12.
+- [ ] Publier la version 1.0 sur itch.io et noter le numéro dans ce fichier
+      (le dépôt GitHub, lui, est publié en v1.0 depuis le 15/12).
 
 Critères de sortie : archive qui démarre ailleurs, sauvegarde absente,
 instructions de contrôle identiques à l'écran Commandes.
@@ -313,6 +359,13 @@ compatible, documentation FORKS/HANDOFF à jour.
 1. `python3 test_headless.py` → « TOUT EST OK » avant toute modification.
 2. `./lancer.sh` : jouer 1-1, 3-1 (dash), une signature de chaque acte, puis
    ouvrir Réglages → Commandes et combat pour vérifier l'aide.
-3. Attaquer la session 1 : playtest et notes d'équilibrage.
-4. Pour un nouveau fork : lire `documentation/FORKS.md`, copier
+3. Attaquer la session 1 : playtest et notes d'équilibrage — c'est la seule
+   dette bloquante avant une page itch.io.
+4. Après toute modification visuelle : `python3 captures.py` puis relire les
+   images de `captures/` (elles sont versionnées et servent au README public
+   comme à la carte du portfolio).
+5. Pour un nouveau fork : lire `documentation/FORKS.md`, copier
    `fork_supermarche.py`, l'ajouter à `forks.py`.
+6. Publication : le dépôt dédié est la référence (`git push` sur `main`) ;
+   le dossier `jeux` ne le suit plus. La carte du portfolio vit dans
+   `houssenmoshine.github.io` (`index.html` + `styles.css`, `.carte-large`).
