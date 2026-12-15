@@ -27,6 +27,10 @@ python3 main.py --campagne supermarche       # lancer directement un fork
 python3 test_headless.py                     # suite complète, doit finir sur TOUT EST OK
 ```
 
+Dépôt public : <https://github.com/HoussenMoshine/on-vous-rappelle> — v1.0
+publiée le 15 décembre 2026 (README public, licence MIT, captures
+régénérables avec `python3 captures.py`).
+
 ## Contenu livré
 
 | Acte | Thème / mobilier | Niveaux | Ennemi signature |
