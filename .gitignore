@@ -11,3 +11,7 @@ sauvegarde.json.tmp
 # Divers
 .DS_Store
 *~
+
+# Paquets de distribution (générés par packager.sh : trop lourds pour git)
+dist/
+build/

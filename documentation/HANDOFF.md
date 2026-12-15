@@ -5,8 +5,9 @@ suite headless verte (`TOUT EST OK`, **368 contrôles**). La session du 14 a
 livré les deux chantiers reportés (`AMELIORATIONS-THEMES.md`), l'architecture
 campagnes/forks (`documentation/FORKS.md`), l'aide en jeu et le correctif des
 plateformes mobiles (bug n° 8). La session du 15 a publié le jeu sur GitHub
-(dépôt dédié, README public, licence MIT, captures d'écran) et l'a mis en
-avant sur `houssenmoshine.github.io`.*
+(dépôt dédié, README public, licence MIT, captures d'écran), l'a mis en avant
+sur `houssenmoshine.github.io` et a construit les **paquets autonomes Linux
+(27 Mo) et Windows (16 Mo)** avec `packager.sh`.*
 
 ## Résumé en 30 secondes
 
@@ -103,6 +104,7 @@ Nouveautés de cette session :
 | `audio_synth.py` | Sons synthétisés + séquenceur (gamme par thème) | un son : `_mk(...)` |
 | `saves.py` | Sauvegarde JSON par campagne (branches inconnues conservées) | un champ : avec défaut |
 | `captures.py` | Captures du README (`captures/`), sans fenêtre : SDL `dummy` | rien (outil de documentation) |
+| `packager.sh` | Paquets autonomes Linux/Windows dans `dist/` (runtime embarqué) | rien (outil de distribution) |
 
 Calibrage segments (vérifié par la pratique) : trou ≤ 4 tuiles à plat
 (≤ 7 avec dash enchaîné au saut), montée ≤ 2 tuiles par marche, plateforme
@@ -173,6 +175,49 @@ explicite.
    campagne calculé une seule fois (`Game._cv_total_campagne`, cache mémoire).
 6. **Vérification** : suite relancée après ces changements →
    `TOUT EST OK`, **368 contrôles** inchangés.
+7. **Paquets autonomes** (`packager.sh`, voir la section dédiée) : zips Linux
+   et Windows avec Python 3.11 + pygame 2.6.1 embarqués, validés côté Linux
+   par la suite complète.
+
+## Paquets autonomes (`packager.sh`, 15 déc.)
+
+Objectif : le joueur télécharge, décompresse, lance — sans Python ni pygame
+installés. Deux cibles, deux runtimes officiels :
+
+| Paquet | Runtime embarqué | Lanceur | Poids |
+|---|---|---|---|
+| `dist/on-vous-rappelle-<v>-linux-x86_64.zip` | python-build-standalone 3.11.18 (build `install_only_stripped`) | `lancer.sh` (→ `python/bin/python3 main.py`) | **27 Mo** (79 Mo décompressé) |
+| `dist/on-vous-rappelle-<v>-windows-x86_64.zip` | Python 3.11.9 « embeddable » officiel | `Lancer le jeu.bat` (→ `python\pythonw.exe`) + `Diagnostic.bat` | **16 Mo** (32 Mo décompressé) |
+
+Choix techniques et pourquoi :
+
+- **Pas de PyInstaller** : il ne cross-compile pas (il faut l'OS cible), et
+  l'embarquement direct du runtime donne un résultat plus petit, plus lisible
+  (`python/` à côté du jeu) et sans extraction temporaire au lancement.
+  Aucune compilation, donc aucun besoin de Wine ni de VM Windows.
+- **Python 3.11 partout** : même ABI que la roue `pygame` 2.6.1 (cp311), et
+  interpréteur plus récent que le 3.10 de la machine de dev.
+- **Windows** : `python311._pth` réécrit en `python311.zip / . / Lib\site-packages`
+  (sans ça, pas de pygame) ; la roue est dézippée dans `Lib/site-packages` ;
+  `pythonw.exe` évite la console, `Diagnostic.bat` la remontre pour déboguer.
+- **Allègement** : suppression de `pygame/docs` (9 Mo), `tests`, `examples`,
+  tcl/tk (11 Mo), pip/setuptools, en-têtes, `config-*` et de modules natifs
+  inutiles (`_sqlite3`, `_dbm`, `_ssl`, `_curses`, `readline`, `_lzma`…).
+  La `libpython3.11.so` partagée est retirée : le binaire est lié
+  statiquement. Gain : 95 Mo → 67 Mo de runtime Linux, et un zip -9.
+- **Cache** : `build/cache/` garde les 4 archives (runtime Linux, runtime
+  Windows, deux roues pygame) ; relancer `./packager.sh` ne re-télécharge
+  rien. `dist/` et `build/` sont dans `.gitignore`.
+- **Validation automatique** : le script exécute `lancer.sh --liste-campagnes`
+  avec le Python embarqué, puis copie `test_headless.py` dans le paquet et
+  lance la **suite complète** avec l'interpréteur embarqué → 368 contrôles OK
+  à chaque build. Le zip est relu pour vérifier qu'il ne contient ni
+  `sauvegarde.json`, ni `__pycache__`, ni tests, ni captures.
+- **Empreintes** : `dist/SHA256SUMS.txt` est régénéré à chaque build.
+
+Limite : le paquet Windows n'est **pas exécutable sous Linux**. Structure
+vérifiée (interpréteur, DLL SDL de pygame, `_pth`, lanceurs), mais le premier
+lancement réel doit se faire sur Windows.
 
 ## Bugs corrigés pendant la création (à ne pas régresser)
 
@@ -244,9 +289,10 @@ explicite.
   met en pause, mais la navigation dans les menus (titre, sélection, réglages,
   aide) reste clavier/souris. À traiter en session 2 (voir plan).
 - **Publication itch.io non faite** : le dépôt GitHub est public depuis le
-  15 déc., mais il n'y a ni zip de livraison, ni page itch.io, ni exe Windows.
-  Livraison prévue : zip Linux avec `lancer.sh`, sans `sauvegarde.json`
-  ni `__pycache__` (les fichiers de fork font partie du jeu).
+  15 déc. et les zips Linux/Windows sont prêts dans `dist/`, mais ils ne sont
+  pas encore téléversés sur une page itch.io.
+- **Paquet Windows jamais lancé** : construit et inspecté, pas exécuté sur une
+  machine Windows. À tester avant de l'annoncer.
 - **Boss arena contournable au bord** : la grille `X` fait 120 px, sautable
   (131 px) ; la sortie reste verrouillée tant que le boss vit — simple zone
   de repli, pas de finish triché. À durcir éventuellement.
@@ -269,7 +315,7 @@ du playtest de la session 1.
 |---|---|---|---|
 | 1 | Playtest et équilibrage | 1 (bloquant) | à faire |
 | 2 | Manette complète dans les menus | 2 | à faire |
-| 3 | Packaging Linux/Windows + itch.io | 3 | à faire |
+| 3 | Packaging Linux/Windows + itch.io | 3 | paquets prêts, page itch.io à faire |
 | 4 | Finir le fork ou créer un branchement | 4 | à faire |
 | 5 | Dépôt GitHub, README public, captures, portfolio | 3 | **fait le 15/12** |
 
@@ -308,17 +354,22 @@ double déclenchement ; suite verte.
 
 ### Session 3 — Packaging et publication itch.io (priorité 3, réseau)
 
-Objectif : archive Linux propre, exe Windows vérifié, page FR.
+Objectif : archives propres, paquet Windows vérifié, page FR.
 
-- [ ] Script `packager.sh` : zip Linux sans `sauvegarde.json`, ni
-      `__pycache__`, ni fichiers de test ; `lancer.sh` exécutable.
-- [ ] Tester l'archive dans un dossier vierge (pas le dépôt).
-- [ ] Windows : PyInstaller (demander confirmation avant tout téléchargement
-      lourd) ; tester sur une machine Windows ou VM.
+- [x] Script `packager.sh` : zips Linux et Windows sans `sauvegarde.json`, ni
+      `__pycache__`, ni fichiers de test ; lanceurs exécutables.
+- [x] Tester l'archive Linux dans un dossier vierge (`/tmp/opencode/essai-linux`)
+      puis lancer la suite complète avec le Python embarqué (368 contrôles).
+- [x] Runtimes embarqués plutôt que PyInstaller : aucun téléchargement lourd
+      (55 Mo de runtimes + roues, mis en cache), aucune compilation.
+- [ ] **Tester le paquet Windows sur une vraie machine Windows** (ou VM
+      prêtée) : premier lancement, `Diagnostic.bat` en cas de problème,
+      manette et audio.
 - [ ] Rédiger la page itch.io FR à partir du README public (pitch, public
       visé, contrôles, « zéro asset », configuration minimale) et des images
       de `captures/` — les deux existent déjà depuis le 15/12.
-- [ ] Publier la version 1.0 sur itch.io et noter le numéro dans ce fichier
+- [ ] Publier la version 1.0 sur itch.io (canaux `linux` et `windows`,
+      `butler` ou téléversement web) et noter le numéro dans ce fichier
       (le dépôt GitHub, lui, est publié en v1.0 depuis le 15/12).
 
 Critères de sortie : archive qui démarre ailleurs, sauvegarde absente,
@@ -369,3 +420,6 @@ compatible, documentation FORKS/HANDOFF à jour.
 6. Publication : le dépôt dédié est la référence (`git push` sur `main`) ;
    le dossier `jeux` ne le suit plus. La carte du portfolio vit dans
    `houssenmoshine.github.io` (`index.html` + `styles.css`, `.carte-large`).
+7. Distribution : `./packager.sh` (cache dans `build/cache/`) produit
+   `dist/*.zip` + `SHA256SUMS.txt` ; tester le zip Windows avant tout
+   téléversement itch.io.

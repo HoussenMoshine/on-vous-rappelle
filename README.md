@@ -13,6 +13,8 @@ télécharger, le dépôt suffit.
 - **5 ennemis signatures** télégraphiés (un par acte) et **5 thèmes visuels**
 - **~75 minutes** pour un parcours complet, plus la chasse aux CVs
 - **Campagnes extensibles** : un fork « Supermarché » est livré en exemple
+- **Paquets autonomes** Linux (~27 Mo) et Windows (~16 Mo), Python et pygame
+  inclus, construits par `./packager.sh`
 - Pensé pour une machine modeste (i3-3240, 8 Go, GT 730) : rendu léger, audio
   synthétisé en mémoire, zéro dépendance hors `pygame`
 
@@ -26,10 +28,22 @@ télécharger, le dépôt suffit.
 - [À quel public](#à-quel-public)
 - [Architecture](#architecture)
 - [Tests](#tests)
+- [Fabriquer les paquets de distribution](#fabriquer-les-paquets-de-distribution)
 - [État du projet et limites](#état-du-projet-et-limites)
 - [Licence](#licence)
 
 ## Lancer le jeu
+
+### Versions prêtes à jouer (sans rien installer)
+
+Pour Linux et Windows, des paquets autonomes sont fournis (construits par
+`./packager.sh`, voir plus bas) : le joueur télécharge un zip (~27 Mo pour
+Linux, ~16 Mo pour Windows), le décompresse, et lance `lancer.sh` ou
+`Lancer le jeu.bat`. Python et pygame sont inclus, aucune installation n'est
+nécessaire. Ces paquets sont distribués via la page itch.io du jeu ; ils ne
+sont pas versionnés dans ce dépôt (trop lourds).
+
+### Depuis les sources
 
 Prérequis unique : **Python 3** et **pygame**.
 
@@ -61,8 +75,8 @@ python3 main.py --campagne supermarche --niveau 1 # jouer le fork « Supermarch�
 ```
 
 Sur Windows ou macOS, `pip install pygame` suffit, puis
-`python main.py` depuis le dossier du jeu. (Aucun exécutable packagé n'est
-fourni pour l'instant : voir [État du projet](#état-du-projet-et-limites).)
+`python main.py` depuis le dossier du jeu — ou utilisez directement le paquet
+Windows ci-dessus, qui ne demande aucune installation.
 
 La progression, les records de CVs-or et les meilleurs temps sont sauvegardés
 dans `sauvegarde.json`, créé à côté des sources au premier lancement. Les
@@ -215,6 +229,33 @@ ennemis signatures, les sons et les écrans d'aide. Elle doit finir sur
 Les captures du README se régénèrent avec `python3 captures.py` (même
 principe : pilote SDL factice, aucune fenêtre).
 
+## Fabriquer les paquets de distribution
+
+```bash
+./packager.sh                 # Linux + Windows
+ONLY=linux ./packager.sh      # un seul paquet
+VERSION=1.0.1 ./packager.sh   # change les noms de fichiers
+```
+
+Le premier lancement télécharge ~55 Mo (Python 3.11 autonome pour Linux,
+Python « embeddable » pour Windows, roue `pygame` 2.6.1) et les met en cache
+dans `build/cache/` : les suivants ne re-téléchargent rien. Le script copie le
+jeu, écrit un lanceur et un `LISEZ-MOI.txt`, allège le runtime (documentation,
+tests et exemples de pygame, tcl/tk, pip, en-têtes, modules natifs inutiles),
+puis produit dans `dist/` :
+
+| Paquet | Contenu | Poids |
+|---|---|---|
+| `on-vous-rappelle-<v>-linux-x86_64.zip` | Python 3.11 + pygame + `lancer.sh` | ~27 Mo |
+| `on-vous-rappelle-<v>-windows-x86_64.zip` | Python 3.11 + pygame + `Lancer le jeu.bat` | ~16 Mo |
+| `SHA256SUMS.txt` | empreintes des deux zips | — |
+
+Le paquet Linux est validé automatiquement : démarrage réel avec le Python
+embarqué, puis la suite `test_headless.py` complète (368 contrôles) exécutée
+dans le paquet. Le paquet Windows, lui, ne peut pas être testé sous Linux : le
+premier lancement se fait sur une machine Windows — `Diagnostic.bat` ouvre une
+console qui affiche les erreurs si rien ne se passe.
+
 ## Documentation
 
 - [`documentation/HANDOFF.md`](documentation/HANDOFF.md) — état du projet,
@@ -231,7 +272,9 @@ connues, assumées et documentées :
 
 - Les **menus** restent clavier/souris ; en jeu, la manette fonctionne
   entièrement (stick, A, B, Y, Start).
-- **Pas d'exécutable Windows** ni de paquet : on lance avec Python.
+- **Windows** : le paquet est construit et vérifié (interpréteur, pygame,
+  lanceurs) mais **jamais lancé sur une vraie machine Windows** — c'est le
+  premier test à faire avant de l'annoncer.
 - L'**équilibrage** des derniers actes (assistante, drone-scan, boss 4-4 et
   5-4) a été validé par tests automatisés et captures, pas encore par un
   playtest humain complet.
