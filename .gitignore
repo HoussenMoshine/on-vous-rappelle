@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Sauvegardes locales (créées au premier lancement)
+sauvegarde.json
+sauvegarde.json.tmp
+*.save
+
+# Divers
+.DS_Store
+*~
