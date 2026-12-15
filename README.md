@@ -18,6 +18,9 @@ télécharger, le dépôt suffit.
 - Pensé pour une machine modeste (i3-3240, 8 Go, GT 730) : rendu léger, audio
   synthétisé en mémoire, zéro dépendance hors `pygame`
 
+**Télécharger et jouer (Linux et Windows, sans rien installer) :
+<https://houssenmoshine.itch.io/on-vous-rappelle>**
+
 ![Écran titre](captures/01-titre.png)
 
 ## Sommaire
@@ -40,8 +43,10 @@ Pour Linux et Windows, des paquets autonomes sont fournis (construits par
 `./packager.sh`, voir plus bas) : le joueur télécharge un zip (~27 Mo pour
 Linux, ~16 Mo pour Windows), le décompresse, et lance `lancer.sh` ou
 `Lancer le jeu.bat`. Python et pygame sont inclus, aucune installation n'est
-nécessaire. Ces paquets sont distribués via la page itch.io du jeu ; ils ne
-sont pas versionnés dans ce dépôt (trop lourds).
+nécessaire.
+
+**Téléchargement : <https://houssenmoshine.itch.io/on-vous-rappelle>**
+(les zips ne sont pas versionnés dans ce dépôt, trop lourds).
 
 ### Depuis les sources
 

@@ -6,8 +6,9 @@ livré les deux chantiers reportés (`AMELIORATIONS-THEMES.md`), l'architecture
 campagnes/forks (`documentation/FORKS.md`), l'aide en jeu et le correctif des
 plateformes mobiles (bug n° 8). La session du 15 a publié le jeu sur GitHub
 (dépôt dédié, README public, licence MIT, captures d'écran), l'a mis en avant
-sur `houssenmoshine.github.io` et a construit les **paquets autonomes Linux
-(27 Mo) et Windows (16 Mo)** avec `packager.sh`.*
+sur `houssenmoshine.github.io`, construit les **paquets autonomes Linux
+(27 Mo) et Windows (16 Mo)** avec `packager.sh` et les a publiés sur itch.io
+(v1.0.0).*
 
 ## Résumé en 30 secondes
 
@@ -31,9 +32,12 @@ python3 test_headless.py                     # suite complète, doit finir sur T
 
 Dépôt public : <https://github.com/HoussenMoshine/on-vous-rappelle> — v1.0
 publiée le 15 décembre 2026 (README public, licence MIT, captures
-régénérables avec `python3 captures.py`). Voir « Session 5 — publication »
-dans le plan des prochaines sessions pour ce qui reste à faire (itch.io,
-exe Windows).
+régénérables avec `python3 captures.py`).
+
+Téléchargement : <https://houssenmoshine.itch.io/on-vous-rappelle> — v1.0.0,
+deux fichiers (`on-vous-rappelle-1.0.0-linux-x86_64.zip`,
+`on-vous-rappelle-1.0.0-windows-x86_64.zip`). Voir « Session 3 » pour ce qui
+reste : test du paquet Windows sur une vraie machine.
 
 ## Contenu livré
 
@@ -288,11 +292,9 @@ lancement réel doit se faire sur Windows.
 - **Menus à la manette incomplets** : le stick et A/B/Y servent en jeu, Start
   met en pause, mais la navigation dans les menus (titre, sélection, réglages,
   aide) reste clavier/souris. À traiter en session 2 (voir plan).
-- **Publication itch.io non faite** : le dépôt GitHub est public depuis le
-  15 déc. et les zips Linux/Windows sont prêts dans `dist/`, mais ils ne sont
-  pas encore téléversés sur une page itch.io.
-- **Paquet Windows jamais lancé** : construit et inspecté, pas exécuté sur une
-  machine Windows. À tester avant de l'annoncer.
+- **Paquet Windows jamais lancé** : construit, inspecté et publié sur itch.io,
+  mais jamais exécuté sur une machine Windows. À tester en priorité ; la page
+  itch.io le signale explicitement aux joueurs.
 - **Boss arena contournable au bord** : la grille `X` fait 120 px, sautable
   (131 px) ; la sortie reste verrouillée tant que le boss vit — simple zone
   de repli, pas de finish triché. À durcir éventuellement.
@@ -315,7 +317,7 @@ du playtest de la session 1.
 |---|---|---|---|
 | 1 | Playtest et équilibrage | 1 (bloquant) | à faire |
 | 2 | Manette complète dans les menus | 2 | à faire |
-| 3 | Packaging Linux/Windows + itch.io | 3 | paquets prêts, page itch.io à faire |
+| 3 | Packaging Linux/Windows + itch.io | 3 | **publié** (15/12) ; test Windows restant |
 | 4 | Finir le fork ou créer un branchement | 4 | à faire |
 | 5 | Dépôt GitHub, README public, captures, portfolio | 3 | **fait le 15/12** |
 
@@ -365,12 +367,11 @@ Objectif : archives propres, paquet Windows vérifié, page FR.
 - [ ] **Tester le paquet Windows sur une vraie machine Windows** (ou VM
       prêtée) : premier lancement, `Diagnostic.bat` en cas de problème,
       manette et audio.
-- [ ] Rédiger la page itch.io FR à partir du README public (pitch, public
-      visé, contrôles, « zéro asset », configuration minimale) et des images
-      de `captures/` — les deux existent déjà depuis le 15/12.
-- [ ] Publier la version 1.0 sur itch.io (canaux `linux` et `windows`,
-      `butler` ou téléversement web) et noter le numéro dans ce fichier
-      (le dépôt GitHub, lui, est publié en v1.0 depuis le 15/12).
+- [x] Page itch.io FR rédigée à partir du README public (pitch, contrôles,
+      « zéro asset »), avec captures et consignes d'installation.
+- [x] Publication v1.0.0 sur <https://houssenmoshine.itch.io/on-vous-rappelle>
+      (deux fichiers téléversés, Linux et Windows ; la page mentionne que le
+      paquet Windows n'a pas été testé sous Windows).
 
 Critères de sortie : archive qui démarre ailleurs, sauvegarde absente,
 instructions de contrôle identiques à l'écran Commandes.
