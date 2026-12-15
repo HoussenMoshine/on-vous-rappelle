@@ -361,7 +361,7 @@ Objectif : archives propres, paquet Windows vérifié, page FR.
 - [x] Tester l'archive Linux dans un dossier vierge (`/tmp/opencode/essai-linux`)
       puis lancer la suite complète avec le Python embarqué (368 contrôles).
 - [x] Runtimes embarqués plutôt que PyInstaller : aucun téléchargement lourd
-      (55 Mo de runtimes + roues, mis en cache), aucune compilation.
+      (62 Mo de runtimes + roues, mis en cache), aucune compilation.
 - [ ] **Tester le paquet Windows sur une vraie machine Windows** (ou VM
       prêtée) : premier lancement, `Diagnostic.bat` en cas de problème,
       manette et audio.

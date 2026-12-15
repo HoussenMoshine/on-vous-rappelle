@@ -237,7 +237,7 @@ ONLY=linux ./packager.sh      # un seul paquet
 VERSION=1.0.1 ./packager.sh   # change les noms de fichiers
 ```
 
-Le premier lancement télécharge ~55 Mo (Python 3.11 autonome pour Linux,
+Le premier lancement télécharge ~62 Mo (Python 3.11 autonome pour Linux,
 Python « embeddable » pour Windows, roue `pygame` 2.6.1) et les met en cache
 dans `build/cache/` : les suivants ne re-téléchargent rien. Le script copie le
 jeu, écrit un lanceur et un `LISEZ-MOI.txt`, allège le runtime (documentation,
